@@ -85,6 +85,14 @@ python3 tools/build.py --replacement --test
 
 En Windows puedes usar `py -3` en lugar de `python3`.
 
+En NixOS o con Nix instalado, el `flake.nix` proporciona JDK 8 y Python 3.9+ sin instalarlos en el sistema:
+
+```bash
+nix develop --command python3 tools/build.py --replacement --test
+```
+
+`nix develop` abre una shell con `JAVA_HOME` apuntando a JDK 8 y las bibliotecas de LWJGL para `tools/smoke.py`. Con flakes desactivados, añade `--extra-experimental-features 'nix-command flakes'`. `flake.lock` fija la revisión de nixpkgs.
+
 El resultado es:
 
 ```text
